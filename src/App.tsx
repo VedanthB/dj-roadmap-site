@@ -67,7 +67,7 @@ const mcpTools: MCPTool[] = [
     author: "Siddharth Ahuja",
     stars: "48+",
     install: "uvx ableton-mcp",
-    desc: "Two-way communication between Claude and Ableton Live. Create tracks, load instruments, generate MIDI clips, control playback \u2014 all via natural language.",
+    desc: "Two-way communication between Claude and Ableton Live. Create tracks, load instruments, generate MIDI clips, control playback — all via natural language.",
     features: ["Track manipulation", "MIDI clip generation", "Instrument/effect loading", "Session control"],
     url: "github.com/ahujasid/ableton-mcp",
     tag: "Most Popular",
@@ -87,7 +87,7 @@ const mcpTools: MCPTool[] = [
     author: "xiaolaa2",
     stars: "729 downloads",
     install: "npx @xiaolaa2/ableton-copilot-mcp",
-    desc: "Arrangement View focused \u2014 built by an actual producer who wanted AI to handle tedious operations like humanizing notes and merging clips.",
+    desc: "Arrangement View focused — built by an actual producer who wanted AI to handle tedious operations like humanizing notes and merging clips.",
     features: ["Arrangement View ops", "MIDI editing", "Audio recording", "Song management"],
     url: "github.com/xiaolaa2/ableton-copilot-mcp",
     tag: "Producer-Built",
@@ -105,9 +105,9 @@ const mcpTools: MCPTool[] = [
 ];
 
 const aiMusicTools: AIMusicTool[] = [
-  { name: "Suno v4.5", best: "Complete songs, genre mashups, quick prototyping", cost: "Free: 50 credits/day \u00b7 Pro: $10/mo", tip: "Use the 'weirdness' slider for experimental sounds" },
-  { name: "Udio", best: "Stem downloads, remixing, inpainting sections", cost: "Free: 10 daily credits \u00b7 Standard: $10/mo", tip: "Best for extracting individual stems to rebuild in Ableton" },
-  { name: "AIVA", best: "Orchestral & cinematic compositions", cost: "Free tier \u00b7 Pro: full copyright ownership", tip: "Perfect for your Worakls-style orchestral elements" },
+  { name: "Suno v4.5", best: "Complete songs, genre mashups, quick prototyping", cost: "Free: 50 credits/day · Pro: $10/mo", tip: "Use the 'weirdness' slider for experimental sounds" },
+  { name: "Udio", best: "Stem downloads, remixing, inpainting sections", cost: "Free: 10 daily credits · Standard: $10/mo", tip: "Best for extracting individual stems to rebuild in Ableton" },
+  { name: "AIVA", best: "Orchestral & cinematic compositions", cost: "Free tier · Pro: full copyright ownership", tip: "Perfect for your Worakls-style orchestral elements" },
   { name: "ElevenLabs Music", best: "High-quality realistic vocals", cost: "Part of ElevenLabs plans", tip: "Can be combined with Ableton MCP Extended" },
   { name: "LALAL.AI", best: "High-quality stem separation", cost: "Free tier available", tip: "Use to isolate elements from reference tracks" },
 ];
@@ -157,7 +157,7 @@ const actionPlan: ActionPhase[] = [
     ],
   },
   {
-    phase: "3\u20136 Months",
+    phase: "3–6 Months",
     color: "#ffaa00",
     items: [
       "Produce first original track in Ableton",
@@ -168,7 +168,7 @@ const actionPlan: ActionPhase[] = [
     ],
   },
   {
-    phase: "6\u201312 Months",
+    phase: "6–12 Months",
     color: "#00ff88",
     items: [
       "Complete 4-6 original tracks for the album",
@@ -181,10 +181,10 @@ const actionPlan: ActionPhase[] = [
 ];
 
 const weeklySchedule: ScheduleDay[] = [
-  { day: "Monday", activity: "Ableton learning / production", hours: "1.5 hrs", icon: "\ud83c\udfb9" },
-  { day: "Wednesday", activity: "DJ practice + record clips", hours: "1.5 hrs", icon: "\ud83c\udfa7" },
-  { day: "Saturday", activity: "Full set recording + TouchDesigner", hours: "2-3 hrs", icon: "\ud83c\udfac" },
-  { day: "Sunday", activity: "Content editing + social posting", hours: "1 hr", icon: "\ud83d\udcf1" },
+  { day: "Monday", activity: "Ableton learning / production", hours: "1.5 hrs", icon: "🎹" },
+  { day: "Wednesday", activity: "DJ practice + record clips", hours: "1.5 hrs", icon: "🎧" },
+  { day: "Saturday", activity: "Full set recording + TouchDesigner", hours: "2-3 hrs", icon: "🎬" },
+  { day: "Sunday", activity: "Content editing + social posting", hours: "1 hr", icon: "📱" },
 ];
 
 // --- Components ---
@@ -288,44 +288,32 @@ interface MCPCardProps {
 }
 
 function MCPCard({ tool }: MCPCardProps) {
-  const [expanded, setExpanded] = useState(false);
   return (
-    <Card glow={tool.tag === "Most Popular" ? "#ff3366" : null} style={{ cursor: "pointer" }}>
-      <div onClick={() => setExpanded(!expanded)}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
-          <div>
-            <Tag color={tool.tag === "Most Popular" ? "#ff3366" : tool.tag === "For DJs" ? "#00ff88" : "#ffaa00"}>{tool.tag}</Tag>
-          </div>
-          <span style={{ fontSize: 12, color: "rgba(255,255,255,0.3)", fontFamily: "'DM Mono', monospace" }}>\u2b50 {tool.stars}</span>
-        </div>
-        <h3 style={{ fontSize: 20, fontWeight: 600, color: "#fff", margin: "8px 0 4px", fontFamily: "'Unbounded', sans-serif" }}>{tool.name}</h3>
-        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.35)", margin: "0 0 12px", fontFamily: "'DM Mono', monospace" }}>by {tool.author}</p>
-        <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", lineHeight: 1.6, margin: 0 }}>{tool.desc}</p>
+    <Card glow={tool.tag === "Most Popular" ? "#ff3366" : null}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
+        <Tag color={tool.tag === "Most Popular" ? "#ff3366" : tool.tag === "For DJs" ? "#00ff88" : "#ffaa00"}>{tool.tag}</Tag>
+        <span style={{ fontSize: 12, color: "rgba(255,255,255,0.3)", fontFamily: "'DM Mono', monospace" }}>⭐ {tool.stars}</span>
       </div>
-      {expanded && (
-        <div style={{ marginTop: 20, paddingTop: 20, borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 16 }}>
-            {tool.features.map(f => (
-              <span key={f} style={{
-                padding: "4px 10px", borderRadius: 8, fontSize: 12,
-                background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.5)",
-                fontFamily: "'Unbounded', sans-serif",
-              }}>{f}</span>
-            ))}
-          </div>
-          <div style={{
-            background: "rgba(0,0,0,0.3)", borderRadius: 10, padding: "12px 16px",
-            fontFamily: "'DM Mono', monospace", fontSize: 13, color: "#00ff88",
-            overflowX: "auto",
-          }}>
-            <span style={{ color: "rgba(255,255,255,0.3)" }}>$</span> {tool.install}
-          </div>
-          <p style={{ fontSize: 12, color: "rgba(255,255,255,0.3)", marginTop: 10, fontFamily: "'DM Mono', monospace" }}>{tool.url}</p>
-        </div>
-      )}
-      <div style={{ marginTop: 12, fontSize: 12, color: "rgba(255,255,255,0.25)", textAlign: "right" }}>
-        {expanded ? "\u25b2 collapse" : "\u25bc tap to expand"}
+      <h3 style={{ fontSize: 20, fontWeight: 600, color: "#fff", margin: "8px 0 4px", fontFamily: "'Unbounded', sans-serif" }}>{tool.name}</h3>
+      <p style={{ fontSize: 13, color: "rgba(255,255,255,0.35)", margin: "0 0 12px", fontFamily: "'DM Mono', monospace" }}>by {tool.author}</p>
+      <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", lineHeight: 1.6, margin: "0 0 20px" }}>{tool.desc}</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 16 }}>
+        {tool.features.map(f => (
+          <span key={f} style={{
+            padding: "4px 10px", borderRadius: 8, fontSize: 12,
+            background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.5)",
+            fontFamily: "'Unbounded', sans-serif",
+          }}>{f}</span>
+        ))}
       </div>
+      <div style={{
+        background: "rgba(0,0,0,0.3)", borderRadius: 10, padding: "12px 16px",
+        fontFamily: "'DM Mono', monospace", fontSize: 13, color: "#00ff88",
+        overflowX: "auto",
+      }}>
+        <span style={{ color: "rgba(255,255,255,0.3)" }}>$</span> {tool.install}
+      </div>
+      <p style={{ fontSize: 12, color: "rgba(255,255,255,0.3)", marginTop: 10, fontFamily: "'DM Mono', monospace" }}>{tool.url}</p>
     </Card>
   );
 }
@@ -393,7 +381,7 @@ export default function App() {
             fontSize: 13, color: "#ff3366", fontWeight: 500, marginBottom: 24,
             letterSpacing: "0.05em", fontFamily: "'DM Mono', monospace",
           }}>
-            RESEARCH + PLAN \u00b7 FEB 2026
+            RESEARCH + PLAN · FEB 2026
           </div>
           <h1 style={{
             fontSize: "clamp(40px, 8vw, 72px)", fontWeight: 700,
@@ -409,14 +397,14 @@ export default function App() {
             fontSize: 18, color: "rgba(255,255,255,0.45)", maxWidth: 500, margin: "0 auto 40px",
             lineHeight: 1.7, fontFamily: "'Unbounded', sans-serif",
           }}>
-            AI tools, production workflow, visual pipeline, Bangalore strategy \u2014 everything organized into one actionable plan.
+            AI tools, production workflow, visual pipeline, Bangalore strategy — everything organized into one actionable plan.
           </p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
             {([
-              { icon: "\ud83c\udf9b\ufe0f", label: "4 MCP Servers", sub: "Ableton + Rekordbox" },
-              { icon: "\ud83c\udfb5", label: "5 AI Music Tools", sub: "Suno, Udio, AIVA..." },
-              { icon: "\ud83c\udfa8", label: "TouchDesigner", sub: "Audio-reactive visuals" },
-              { icon: "\ud83c\udfd9\ufe0f", label: "7 Bangalore Venues", sub: "Your gig targets" },
+              { icon: "🎛️", label: "4 MCP Servers", sub: "Ableton + Rekordbox" },
+              { icon: "🎵", label: "5 AI Music Tools", sub: "Suno, Udio, AIVA..." },
+              { icon: "🎨", label: "TouchDesigner", sub: "Audio-reactive visuals" },
+              { icon: "🏙️", label: "7 Bangalore Venues", sub: "Your gig targets" },
             ] as const).map(item => (
               <div key={item.label} style={{
                 padding: "16px 20px", borderRadius: 14,
@@ -437,11 +425,11 @@ export default function App() {
         <SectionTitle sub="What you're working with right now.">Your Current Gear</SectionTitle>
         <div style={{ display: "grid", gap: 16 }}>
           {([
-            { emoji: "\ud83c\udfa7", name: "Pioneer DDJ-200", role: "DJ Controller", status: "Active \u2014 your mixing practice hub" },
-            { emoji: "\ud83c\udfb9", name: "Arturia MiniLab", role: "MIDI Controller", status: "Comes with Ableton Live Lite + Analog Lab (500+ presets)" },
-            { emoji: "\ud83d\udda5\ufe0f", name: "Mac Mini M4 Pro", role: "Production Machine", status: "Solid for Ableton + TouchDesigner + OBS recording" },
-            { emoji: "\ud83d\udcfd\ufe0f", name: "Projector (100\")", role: "Visual Display", status: "Can project TouchDesigner visuals during recording" },
-            { emoji: "\ud83d\udcbf", name: "Rekordbox", role: "DJ Software", status: "Your library management + DDJ-200 interface" },
+            { emoji: "🎧", name: "Pioneer DDJ-200", role: "DJ Controller", status: "Active — your mixing practice hub" },
+            { emoji: "🎹", name: "Arturia MiniLab", role: "MIDI Controller", status: "Comes with Ableton Live Lite + Analog Lab (500+ presets)" },
+            { emoji: "🖥️", name: "Mac Mini M4 Pro", role: "Production Machine", status: "Solid for Ableton + TouchDesigner + OBS recording" },
+            { emoji: "📽️", name: "Projector (100\")", role: "Visual Display", status: "Can project TouchDesigner visuals during recording" },
+            { emoji: "💿", name: "Rekordbox", role: "DJ Software", status: "Your library management + DDJ-200 interface" },
           ] as const).map(item => (
             <Card key={item.name}>
               <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
@@ -464,7 +452,7 @@ export default function App() {
         <SectionTitle sub="These MCP servers let Claude directly control your music software. This is where your dev background gives you a massive edge.">AI & MCP Tools</SectionTitle>
 
         <h3 style={{ fontSize: 14, color: "#ff3366", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 20, fontFamily: "'DM Mono', monospace" }}>
-          MCP Servers \u2014 Wire to Claude Desktop / Code
+          MCP Servers — Wire to Claude Desktop / Code
         </h3>
         <div style={{ display: "grid", gap: 16, marginBottom: 50 }}>
           {mcpTools.map(tool => <MCPCard key={tool.name} tool={tool} />)}
@@ -483,14 +471,14 @@ export default function App() {
               <p style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", marginTop: 8, lineHeight: 1.5 }}>
                 <strong style={{ color: "rgba(255,255,255,0.7)" }}>Best for:</strong> {t.best}
               </p>
-              <p style={{ fontSize: 13, color: "#ffaa00", marginTop: 8, fontStyle: "italic" }}>\ud83d\udca1 {t.tip}</p>
+              <p style={{ fontSize: 13, color: "#ffaa00", marginTop: 8, fontStyle: "italic" }}>💡 {t.tip}</p>
             </Card>
           ))}
         </div>
 
         <Card style={{ marginTop: 24, borderColor: "rgba(0,255,136,0.15)" }} glow="#00ff88">
           <h3 style={{ fontSize: 16, fontWeight: 600, color: "#00ff88", marginBottom: 8, fontFamily: "'Unbounded', sans-serif" }}>
-            \ud83c\udf10 aidjsets.com \u2014 AI Set Planning
+            🌐 aidjsets.com — AI Set Planning
           </h3>
           <p style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", lineHeight: 1.6 }}>
             Upload your Rekordbox playlists (TXT/M3U8) and get AI-generated set structures using Camelot wheel harmonic mixing, BPM progression, and energy flow analysis.
@@ -500,14 +488,14 @@ export default function App() {
 
       {/* PRODUCTION */}
       <section id="production" style={sectionStyle}>
-        <SectionTitle sub="The hybrid workflow: AI generates ideas \u2192 you rebuild with human touch in Ableton.">Music Production Path</SectionTitle>
+        <SectionTitle sub="The hybrid workflow: AI generates ideas → you rebuild with human touch in Ableton.">Music Production Path</SectionTitle>
 
         <h3 style={{ fontSize: 14, color: "#ff3366", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 24, fontFamily: "'DM Mono', monospace" }}>
           The Hybrid Production Workflow
         </h3>
         <div style={{ display: "grid", gap: 2, marginBottom: 50 }}>
           {([
-            { step: "01", title: "Ideate with AI", desc: "Use Suno/Udio \u2014 prompt: 'melodic techno, Indian classical violin, tabla, Worakls-style orchestral, 124 BPM, A minor'. Generate 10-20 variations.", color: "#ff3366" },
+            { step: "01", title: "Ideate with AI", desc: "Use Suno/Udio — prompt: 'melodic techno, Indian classical violin, tabla, Worakls-style orchestral, 124 BPM, A minor'. Generate 10-20 variations.", color: "#ff3366" },
             { step: "02", title: "Extract stems", desc: "Use Udio's stem downloads or LALAL.AI to isolate melodies, rhythms, textures you like from AI outputs.", color: "#ff6633" },
             { step: "03", title: "Rebuild in Ableton", desc: "Import stems/MIDI into Ableton. Play your own melodies on MiniLab. Tweak with encoders. Add the human feel.", color: "#ffaa00" },
             { step: "04", title: "Add Indian elements", desc: "Record or source: tabla, bansuri, sitar phrases, tanpura drones. Layer with your electronic production.", color: "#00ff88" },
@@ -534,9 +522,9 @@ export default function App() {
         </h3>
         <div style={{ display: "grid", gap: 16 }}>
           {([
-            { months: "Month 1\u20132", title: "Foundations", items: ["Set up MiniLab \u2192 Ableton (Shift+Pad3 for DAW mode)", "Learn Session View vs Arrangement View", "MIDI vs Audio tracks", "Play with Analog Lab presets via MiniLab encoders", "Make one simple 4-bar loop"] },
-            { months: "Month 3\u20134", title: "Production Basics", items: ["Drum programming (MiniLab pads for finger drumming)", "Basic synthesis (shape sounds with MiniLab knobs)", "Effects: EQ, compression, reverb, delay", "Install AbletonMCP \u2014 Claude assists with arrangement"] },
-            { months: "Month 5\u20136", title: "Finding Your Sound", items: ["Incorporate Indian samples/instruments", "Study Worakls' arrangement: long builds, orchestral layers, emotional drops", "Create 2-3 complete tracks", "Learn basic mixing/mastering"] },
+            { months: "Month 1–2", title: "Foundations", items: ["Set up MiniLab → Ableton (Shift+Pad3 for DAW mode)", "Learn Session View vs Arrangement View", "MIDI vs Audio tracks", "Play with Analog Lab presets via MiniLab encoders", "Make one simple 4-bar loop"] },
+            { months: "Month 3–4", title: "Production Basics", items: ["Drum programming (MiniLab pads for finger drumming)", "Basic synthesis (shape sounds with MiniLab knobs)", "Effects: EQ, compression, reverb, delay", "Install AbletonMCP — Claude assists with arrangement"] },
+            { months: "Month 5–6", title: "Finding Your Sound", items: ["Incorporate Indian samples/instruments", "Study Worakls' arrangement: long builds, orchestral layers, emotional drops", "Create 2-3 complete tracks", "Learn basic mixing/mastering"] },
           ] as const).map(phase => (
             <Card key={phase.months}>
               <Tag>{phase.months}</Tag>
@@ -544,7 +532,7 @@ export default function App() {
               <div style={{ display: "grid", gap: 8 }}>
                 {phase.items.map((item, i) => (
                   <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-                    <span style={{ color: "rgba(255,255,255,0.2)", fontSize: 12, marginTop: 3 }}>\u25b8</span>
+                    <span style={{ color: "rgba(255,255,255,0.2)", fontSize: 12, marginTop: 3 }}>▸</span>
                     <span style={{ fontSize: 14, color: "rgba(255,255,255,0.55)", lineHeight: 1.5 }}>{item}</span>
                   </div>
                 ))}
@@ -559,7 +547,7 @@ export default function App() {
         <SectionTitle sub="TouchDesigner audio-reactive visuals for your DJ set recordings. This is what makes your YouTube content stand out.">Visual Pipeline</SectionTitle>
 
         <h3 style={{ fontSize: 14, color: "#ff3366", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 20, fontFamily: "'DM Mono', monospace" }}>
-          Signal Flow \u2014 Your Recording Setup
+          Signal Flow — Your Recording Setup
         </h3>
         <Card glow="#ff3366" style={{ marginBottom: 40 }}>
           <div style={{
@@ -570,7 +558,7 @@ export default function App() {
               { label: "DDJ-200", desc: "DJ mix audio", color: "#ff3366" },
               { label: "Rekordbox", desc: "audio output", color: "#ff6633" },
               { label: "BlackHole", desc: "virtual audio cable (free, Mac)", color: "#ffaa00" },
-              { label: "TouchDesigner", desc: "audio \u2192 visual generation", color: "#00ff88" },
+              { label: "TouchDesigner", desc: "audio → visual generation", color: "#00ff88" },
               { label: "OBS Studio", desc: "captures audio + visual", color: "#00aaff" },
               { label: "Final Video", desc: "ready for YouTube", color: "#aa66ff" },
             ] as const).map((step) => (
@@ -580,7 +568,7 @@ export default function App() {
                   background: step.color, boxShadow: `0 0 12px ${step.color}60`,
                 }} />
                 <span style={{ color: step.color, fontWeight: 500 }}>{step.label}</span>
-                <span style={{ color: "rgba(255,255,255,0.25)" }}>\u2192</span>
+                <span style={{ color: "rgba(255,255,255,0.25)" }}>→</span>
                 <span>{step.desc}</span>
               </div>
             ))}
@@ -593,8 +581,8 @@ export default function App() {
         <div style={{ display: "grid", gap: 12 }}>
           {([
             { title: "1. Install BlackHole", desc: "Free virtual audio cable for Mac. Create a Multi-Output Device in Audio MIDI Setup combining BlackHole + your speakers. This lets TouchDesigner 'hear' your DJ audio." },
-            { title: "2. Audio Analysis", desc: "Drag the audioAnalysis component from Palette > Tools. It splits sound into: low, mid, high, kick, snare, rhythm \u2014 each becomes a data channel you can map to visuals." },
-            { title: "3. Map to Visuals", desc: "Connect Audio Device In CHOP \u2192 Audio Spectrum CHOP \u2192 CHOP to TOP. Map audio data to geometry parameters: size, color, position, rotation, particle speed." },
+            { title: "2. Audio Analysis", desc: "Drag the audioAnalysis component from Palette > Tools. It splits sound into: low, mid, high, kick, snare, rhythm — each becomes a data channel you can map to visuals." },
+            { title: "3. Map to Visuals", desc: "Connect Audio Device In CHOP → Audio Spectrum CHOP → CHOP to TOP. Map audio data to geometry parameters: size, color, position, rotation, particle speed." },
             { title: "4. Record", desc: "Use OBS to capture TouchDesigner output window + audio. Or TD's built-in Movie File Out TOP for the visual layer, sync with audio in post." },
           ] as const).map(step => (
             <Card key={step.title}>
@@ -605,7 +593,7 @@ export default function App() {
         </div>
 
         <Card style={{ marginTop: 24, borderColor: "rgba(255,170,0,0.15)" }} glow="#ffaa00">
-          <h4 style={{ fontSize: 15, fontWeight: 600, color: "#ffaa00", marginBottom: 8 }}>\u26a1 Advanced: ComfyUI + TouchDesigner</h4>
+          <h4 style={{ fontSize: 15, fontWeight: 600, color: "#ffaa00", marginBottom: 8 }}>⚡ Advanced: ComfyUI + TouchDesigner</h4>
           <p style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", lineHeight: 1.6 }}>
             Render AI-generated base visuals in ComfyUI (Stable Diffusion), then sync them to audio in TouchDesigner. Creates those trippy AI-art-meets-music visuals that perform incredibly well on YouTube.
           </p>
@@ -615,17 +603,17 @@ export default function App() {
           <h4 style={{ fontSize: 13, color: "rgba(255,255,255,0.3)", fontWeight: 500, marginBottom: 12, fontFamily: "'DM Mono', monospace" }}>LEARNING RESOURCES</h4>
           <div style={{ display: "grid", gap: 8 }}>
             {[
-              "Interactive & Immersive HQ \u2014 Beginner audio reactive guide",
-              "Ableton.com \u2014 'Visualizing Sound: Beginner's Guide to TD with Live'",
-              "AllTouchDesigner.org \u2014 280+ audio-tagged tutorials",
-              "Bileam Tschepe (YouTube) \u2014 Legendary audio-reactive TD tutorials",
+              "Interactive & Immersive HQ — Beginner audio reactive guide",
+              "Ableton.com — 'Visualizing Sound: Beginner's Guide to TD with Live'",
+              "AllTouchDesigner.org — 280+ audio-tagged tutorials",
+              "Bileam Tschepe (YouTube) — Legendary audio-reactive TD tutorials",
             ].map(r => (
               <div key={r} style={{
                 padding: "10px 14px", borderRadius: 10,
                 background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)",
                 fontSize: 13, color: "rgba(255,255,255,0.4)",
               }}>
-                \ud83d\udcda {r}
+                📚 {r}
               </div>
             ))}
           </div>
@@ -658,7 +646,7 @@ export default function App() {
         </h3>
         <div style={{ display: "grid", gap: 2 }}>
           {([
-            { phase: "Build Portfolio (Mo 1-3)", items: "Record 3-5 sets with visuals \u2192 YouTube + Instagram Reels clips" },
+            { phase: "Build Portfolio (Mo 1-3)", items: "Record 3-5 sets with visuals → YouTube + Instagram Reels clips" },
             { phase: "Build Presence (Mo 3-6)", items: "SoundCloud mixes, Mixcloud, YouTube, Instagram. Attend events. Network." },
             { phase: "Get Booked (Mo 6-12)", items: "Approach smaller venues first. Warm-up/opening slots. Open deck nights. DM local promoters." },
           ] as const).map(p => (
@@ -672,10 +660,10 @@ export default function App() {
         <Card style={{ marginTop: 24, borderColor: "rgba(255,255,255,0.1)" }}>
           <h4 style={{ fontSize: 14, fontWeight: 600, color: "rgba(255,255,255,0.6)", marginBottom: 8 }}>Event Discovery</h4>
           <p style={{ fontSize: 14, color: "rgba(255,255,255,0.4)", lineHeight: 1.8 }}>
-            <strong style={{ color: "#ff3366" }}>HighApe.com</strong> \u2014 273+ upcoming DJ events in Bangalore<br />
-            <strong style={{ color: "#ffaa00" }}>SortMyScene.com</strong> \u2014 India's nightlife discovery platform<br />
-            <strong style={{ color: "#00ff88" }}>Bandsintown</strong> \u2014 Concert/event listings<br />
-            <strong style={{ color: "#aa66ff" }}>House of EDM</strong> \u2014 DJ courses in Bangalore with placement support
+            <strong style={{ color: "#ff3366" }}>HighApe.com</strong> — 273+ upcoming DJ events in Bangalore<br />
+            <strong style={{ color: "#ffaa00" }}>SortMyScene.com</strong> — India's nightlife discovery platform<br />
+            <strong style={{ color: "#00ff88" }}>Bandsintown</strong> — Concert/event listings<br />
+            <strong style={{ color: "#aa66ff" }}>House of EDM</strong> — DJ courses in Bangalore with placement support
           </p>
         </Card>
       </section>
@@ -688,7 +676,7 @@ export default function App() {
           <div style={{ fontSize: 14, color: "rgba(255,255,255,0.3)", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 12, fontFamily: "'DM Mono', monospace" }}>THE WHITE SPACE</div>
           <p style={{ fontSize: 17, color: "rgba(255,255,255,0.75)", lineHeight: 1.8 }}>
             Worakls blends <strong style={{ color: "#ff3366" }}>Western classical</strong> (baroque, orchestral) with techno/deep house.
-            Your version replaces Western classical with <strong style={{ color: "#ffaa00" }}>Indian classical</strong> \u2014 ragas, tabla rhythms, bansuri melodies, sitar phrases.
+            Your version replaces Western classical with <strong style={{ color: "#ffaa00" }}>Indian classical</strong> — ragas, tabla rhythms, bansuri melodies, sitar phrases.
           </p>
           <p style={{ fontSize: 15, color: "rgba(255,255,255,0.5)", lineHeight: 1.8, marginTop: 12 }}>
             Plenty of Indian producers do folk/bass/experimental electronic. Nobody is doing lush, orchestral, emotionally soaring melodic techno with Indian classical source material. That's your space.
@@ -711,9 +699,9 @@ export default function App() {
         </div>
 
         <Card style={{ marginTop: 30, borderColor: "rgba(170,102,255,0.15)" }} glow="#aa66ff">
-          <h4 style={{ fontSize: 15, fontWeight: 600, color: "#aa66ff", marginBottom: 10 }}>\ud83d\udcbf Album Concept</h4>
+          <h4 style={{ fontSize: 15, fontWeight: 600, color: "#aa66ff", marginBottom: 10 }}>💿 Album Concept</h4>
           <p style={{ fontSize: 14, color: "rgba(255,255,255,0.55)", lineHeight: 1.7 }}>
-            Structure like Worakls' "Orchestra" \u2014 each track named after something meaningful. Long-form compositions (5-8 min), heavy on melody and emotional arcs. Designed to work both as standalone listens and in a DJ set.
+            Structure like Worakls' "Orchestra" — each track named after something meaningful. Long-form compositions (5-8 min), heavy on melody and emotional arcs. Designed to work both as standalone listens and in a DJ set.
           </p>
           <p style={{ fontSize: 14, color: "rgba(255,255,255,0.4)", lineHeight: 1.7, marginTop: 10 }}>
             Possible concept: Each track based on a different raga or Indian musical concept, reinterpreted through melodic techno production.
@@ -750,7 +738,7 @@ export default function App() {
                         display: "flex", alignItems: "center", justifyContent: "center",
                         transition: "all 0.2s",
                       }}>
-                        {checked && <span style={{ color: "#000", fontSize: 13, fontWeight: 700 }}>\u2713</span>}
+                        {checked && <span style={{ color: "#000", fontSize: 13, fontWeight: 700 }}>✓</span>}
                       </div>
                       <span style={{
                         fontSize: 14, color: checked ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.6)",
@@ -790,7 +778,7 @@ export default function App() {
             textAlign: "center", padding: 16, fontSize: 14,
             color: "rgba(255,255,255,0.3)", fontFamily: "'DM Mono', monospace",
           }}>
-            Total: ~6-7 hrs/week \u00b7 Adjust based on Grazimo + agency workload
+            Total: ~6-7 hrs/week · Adjust based on Grazimo + agency workload
           </div>
         </div>
 
@@ -799,10 +787,10 @@ export default function App() {
             fontSize: 16, color: "rgba(255,255,255,0.5)", lineHeight: 1.8,
             maxWidth: 500, margin: "0 auto", fontStyle: "italic",
           }}>
-            The AI tools aren't replacing your creativity \u2014 they're removing friction so you can focus on the artistic vision.
+            The AI tools aren't replacing your creativity — they're removing friction so you can focus on the artistic vision.
           </p>
           <p style={{ fontSize: 13, color: "rgba(255,255,255,0.2)", marginTop: 16, fontFamily: "'DM Mono', monospace" }}>
-            Learn \u2192 Create \u2192 Record \u2192 Publish \u2192 Perform
+            Learn → Create → Record → Publish → Perform
           </p>
         </Card>
       </section>
